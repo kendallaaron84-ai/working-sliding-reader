@@ -161,14 +161,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
                     readBox.innerHTML = `
                         <div class="k-ebook-content">${formattedText}</div>
-                        <div class="k-page-controls">
-                            <button class="k-page-btn" id="k-btn-prev">❮ PREV</button>
-                            <button class="k-page-btn" id="k-btn-next">NEXT ❯</button>
-                        </div>
                     `;
                     
-                    readBox.scrollLeft = 0; 
-                    
+                    readBox.scrollLeft = 0;
+                                        
                     // Re-attach pagination logic
                     const btnPrev = document.getElementById('k-btn-prev');
                     const btnNext = document.getElementById('k-btn-next');
@@ -270,18 +266,25 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function handleSwipe() {
-            const threshold = 50; // Minimum distance to register a swipe
+            const threshold = 40; 
             const pageSlideDistance = readBox.clientWidth;
+
+            // 🚀 THE SNAP MATH: Figure out exactly which page we are currently looking at
+            let targetPage = Math.round(readBox.scrollLeft / pageSlideDistance);
 
             if (touchEndX < touchStartX - threshold) {
                 // Swipe Left (Next Page)
-                readBox.scrollBy({ left: pageSlideDistance, behavior: 'smooth' });
-            }
-            
-            if (touchEndX > touchStartX + threshold) {
+                targetPage++;
+            } else if (touchEndX > touchStartX + threshold) {
                 // Swipe Right (Previous Page)
-                readBox.scrollBy({ left: -pageSlideDistance, behavior: 'smooth' });
+                targetPage--;
             }
+
+            // Lock the scroll to the absolute pixel coordinate of the target page
+            readBox.scrollTo({ 
+                left: Math.max(0, targetPage * pageSlideDistance), 
+                behavior: 'smooth' 
+            });
         }
 
         function togglePlay() {

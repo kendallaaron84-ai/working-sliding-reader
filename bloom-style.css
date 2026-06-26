@@ -662,10 +662,19 @@ body.single-koba_publication #left-area { width: 100% !important; max-width: 100
 
 /* Landscape: Optimize for wider screens (Tablets/Laptops) */
 @media (orientation: landscape) {
+    
+    /* 1. Expand the Glass Canvas */
+    .k-read-scrollbox {
+        max-width: 1100px !important; /* Stretches the pane into your red box area */
+        height: 85vh !important; /* Optional: Makes it slightly taller to utilize the screen */
+    }
+
+    /* 2. Lock the single-column engine */
     .k-ebook-content {
-        column-count: 2 !important; 
+        column-count: 1 !important; 
         column-width: auto !important;
-        column-gap: 80px;
+        column-gap: 0px !important; /* 🚀 MUST be 0px for flawless swipe centering */
+        padding: 0 120px !important; /* Gives the text wide, elegant margins inside the larger glass pane */
     }
 }
 
